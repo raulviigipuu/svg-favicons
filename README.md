@@ -1,47 +1,31 @@
-# svg-favicons
+# svg-favicons — Emoji Favicon Picker
 
-🪄 Emoji Favicon Picker
+A minimal web utility that lets you pick any emoji, preview it live as your browser tab icon, and copy the inline SVG `<link>` snippet.
 
-A minimal web utility that lets you pick any emoji and instantly use it as your website's favicon.
+Live demo: [raul.viigipuu.ee/apps/svg-favicons](https://raul.viigipuu.ee/apps/svg-favicons/)
 
-Live demo: [raul.viigipuu.ee/apps/svg-favicons](https://raul.viigipuu.ee/apps/svg-favicons)
+## Features
 
----
+- Live browser tab icon and preview card
+- Category tabs for fast browsing (supports flags, ZWJ sequences, and any pasted emoji)
+- Clean, XML-escaped `<link rel="icon" type="image/svg+xml" ...>` snippet
+- One-click copy to clipboard with fallback
+- Zero dependencies — plain HTML, CSS, and JavaScript
 
-## ✨ Features
+## Usage
 
-- One-click emoji favicon preview
-- Generates clean, copy-pasteable HTML `<link>` snippet
-- Instant copy-to-clipboard button
-- Responsive and mobile-friendly layout
+Open `public/index.html` in a browser.
 
----
+## Deployment
 
-## 🧠 How It Works
+Before uploading a release, update local CSS and JavaScript URLs with a
+new cache-busting version and regenerate `upload_map.json`:
 
-It uses an inline SVG with an emoji as the favicon:
-
-```html
-<link rel="icon" href="data:image/svg+xml,<svg ...><text>😏</text></svg>">
+```sh
+jbang update.java
+deploy_ftp
 ```
 
-This allows emojis to appear as your browser tab icon — portable, fast, and easy.
+## License
 
----
-
-## 📦 Usage
-
-1. Open the [Emoji Favicon Picker](https://raul.viigipuu.ee/apps/svg-favicons)
-2. Click any emoji **or** enter your own in the input field
-3. Copy the generated HTML snippet
-4. Paste it inside the `<head>` of your website
-
----
-
-## 🌐 SEO & Meta
-
-- Open Graph + Twitter Card support
-- JSON-LD structured data for discoverability
-- Optimized OG image: `images/og-image.png` (1200x630)
-
----
+MIT License — see [LICENSE](LICENSE) for details.
