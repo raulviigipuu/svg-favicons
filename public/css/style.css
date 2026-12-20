@@ -181,6 +181,31 @@ textarea {
     display: none;
 }
 
+.csp-note {
+    padding: 0.7rem 0.85rem;
+    border: 2px dashed rgba(42, 18, 54, 0.16);
+    border-radius: 8px;
+    background: rgba(147, 51, 234, 0.05);
+    color: var(--muted);
+    font-size: 0.86rem;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.csp-note strong {
+    color: var(--text);
+    font-weight: 850;
+}
+
+.csp-note code {
+    padding: 0.05rem 0.3rem;
+    border-radius: 4px;
+    background: rgba(42, 18, 54, 0.08);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.82em;
+}
+
 /* ---------- Emoji picker ---------- */
 .emoji-picker {
     display: grid;

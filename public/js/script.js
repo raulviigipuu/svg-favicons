@@ -84,11 +84,21 @@ function buildSvg(emoji) {
     return `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>${safeEmoji}</text></svg>`;
 }
 
-// Updates the current page's <link rel="icon"> href with a URL-encoded SVG data URI
-// so the user immediately sees the chosen emoji live in their browser tab.
+// Replaces the current page's <link rel="icon"> with a fresh SVG data URI link
+// so Chrome and Firefox reliably repaint the browser tab icon immediately.
 function updateFavicon(emoji) {
     const encoded = encodeURIComponent(buildSvg(emoji));
-    faviconLink.href = `data:image/svg+xml,${encoded}`;
+    const nextLink = document.createElement('link');
+    nextLink.rel = 'icon';
+    nextLink.type = 'image/svg+xml';
+    nextLink.href = `data:image/svg+xml,${encoded}`;
+
+    if (faviconLink && faviconLink.parentNode) {
+        faviconLink.replaceWith(nextLink);
+    } else {
+        document.head.appendChild(nextLink);
+    }
+    faviconLink = nextLink;
 }
 
 // Produces the copy-pasteable HTML <link> tag users can drop into their own <head>.
